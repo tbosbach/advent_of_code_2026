@@ -1,75 +1,76 @@
-dist=0
-distx=0
+import pprint
+import sys
+import math
 
-lastchar='r'
-sumdist=0
-x=0
-y=0
-array=[[0 for _ in range(141)] for _ in range(141)]
-with open('input.txt') as file:
-    list = {}
-    while line := file.readline():
-        print(line.rstrip())
-        y=0
-        for char in line.rstrip():
-            array[x][y]=char
-            y+=1
-        x+=1
+#print(sys.argv)
+#todo=[sys.argv[1]]
+number=0
+matrix=[]
+llist=[]
+lan=0
 
-#print(array)
-for x in range(len(array)): # bis unten
-    for y in range(len(array[x])): # bis rechts
-        #print(array[x][y])
-        if array[x][y]=='#': # wenn start
-            for j in range(x,len(array)): # bis unten
-                if y+1<len(array[y]): # check ob ende rechts
-                    for i in range(y+1,len(array[x])): # bis ende rechts von start:
-                        if array[j][i]=='#': # wenn 2. baum gefunden
-                            # check square for position
-                            distx= j-x # distance unten
-                            dist = i-y # distance rechts
-                            if x+dist<len(array) and j+dist <len(array) and y-distx >=0 and i-distx >=0: # check ob ende unten + links
-                                if array[x+dist][y-distx] == '#' and array[j+dist][i-distx] == '#': # check 3.+4. baum existiert
-                                    sumdist+=1
-                                    print (x,y)
+#x=[[3,1],[4,5],[1,2],[2,3]]
+#print (x)
+#x=sorted(x)
+#print (x)
+#exit(8)
 
-print (sumdist) # 390 # 2. 2408
-exit(7)
+i=0
+longl=''
+with open('input.txt', "r") as file:
+    while line := file.readline().strip():
+        longl+=line
+    line=longl
+    n=1
+    found=False
+    #print('-----------------',line)
+    while not found:
+        l=[]
+        print(math.ceil(len(line) / n))
+        for i in range(n):
+            l.append('?')
+        print (l)
+        error=False
+        for i in range(math.ceil(len(line) / n)): # 0...-1
+            for j in range(n):
+                print(i*n+j)
+                if i*n+j<len(line):
+                    if not line[i*n+j] == '?': # farbe auf position muss vergleichen, else OK
+                        if l[j]=='?': # vergleich bisher wildcard OK
+                             l[j]=line[i*n+j] # nun nicht mehr
+                        else: # vergleich beides
+                            if not line[i*n+j] == l[j]: # wenn farbe nicht stimmt
+                                print('FAIL')
+                                error=True
+                if error:
+                    break
+            if error:
+                break
+        # vergleich bewerten oder n+1
+        if error:
+            n+=1
+        else:
+            print('FOUND')
+            found=True
+            number+=n
 
-#{'r': 181, 'y': 270, 'g': 214, 'v': 152, 'o': 236} >>> 6*181+5+151*6+4+213*6+5+269*6+5+6*235 6421 too high 6313 typo
+    print(number) #7835 2:1832
+    exit(3)
+print(number)
+exit(1)
+#print(matrix)
+#print(llist)
+matrix=sorted(matrix)
+llist=sorted(llist)
+for x in llist:
+    for y in matrix:
+        if x>=y[0]:
+            if x<=y[1]:
+                number+=1
+                break
+#print(x)
+                        #number+=x
+print(number)
+# 874
+file.close()
 
-index=[0,0,0]
-value=[0,0,0]
-for k,v in list.items():
-    if v>=6:
-        print(k,v)
-
-    if (v>=value[0]):
-        value[2]=value[1]
-        value[1]=value[0]
-        value[0]=v
-        index[2]=index[1]
-        index[1]=index[0]
-        index[0]=k
-
-print(value)
-print(index)
-#812*908*447= 329571312
-
-index=[0,0,0]
-value=[0,0,0]
-for k,v in list.items():
-    if v<=2:
-        print(k,v)
-
-    if (v>=value[0]):
-        value[2]=value[1]
-        value[1]=value[0]
-        value[0]=v
-        index[2]=index[1]
-        index[1]=index[0]
-        index[0]=k
-
-print(value)
-print(index)
-#741*335*640= 158870400
